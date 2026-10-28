@@ -17,7 +17,8 @@ nopbai.cntt.dhhl {
 	import examlab
 }
 
-# Vào thẳng bằng IP: http://192.168.1.241:7443 (7000 là địa chỉ cũ, giữ để file vao-thi.bat cũ chạy được)
+# Vào bằng IP (http://192.168.1.241:7443, và :7000 là địa chỉ cũ của vao-thi.bat) chuyển hẳn sang HTTPS nopbai, giữ đường dẫn.
+# Đổi địa chỉ làm mất phiên của sinh viên (cookie gắn theo địa chỉ): chỉ đổi giữa các ca thi.
 http://:7443, http://:7000 {
-	import examlab
+	redir https://nopbai.cntt.dhhl{uri} permanent
 }
