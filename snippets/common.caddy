@@ -1,0 +1,21 @@
+# Các đoạn dùng lại ở sites/*.caddy: `import <tên>`.
+
+# Chứng chỉ riêng cho từng tên *.cntt.dhhl, do CA nội bộ khai báo ở Caddyfile cấp.
+# Tên công khai (*.haloxlab.com) KHÔNG import cái này: Caddy tự xin Let's Encrypt.
+(tls_noibo) {
+	tls internal
+}
+
+# Backend HTTPS dùng chứng chỉ tự ký.
+(https_tu_ky) {
+	transport http {
+		tls_insecure_skip_verify
+	}
+}
+
+# Giới hạn kích thước upload. Dùng: import upload 120MB
+(upload) {
+	request_body {
+		max_size {args[0]}
+	}
+}

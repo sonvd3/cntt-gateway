@@ -1,0 +1,15 @@
+# labman: container chỉ mở 127.0.0.1:3443 trên chính máy này, HTTPS tự ký.
+(labman) {
+	reverse_proxy https://127.0.0.1:3443 {
+		import https_tu_ky
+	}
+}
+
+labman.haloxlab.com {
+	import labman
+}
+
+labman.cntt.dhhl {
+	import tls_noibo
+	import labman
+}

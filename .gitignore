@@ -1,0 +1,8 @@
+# Khong bao gio dua len git: khoa rieng, chung chi, du lieu Caddy, cau hinh may chu
+caddy-data/
+gateway.env
+ca.key
+*.key
+*.pem
+*.log
+.env

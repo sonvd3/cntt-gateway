@@ -1,0 +1,23 @@
+# ExamLab (safe-exam): container chỉ mở 127.0.0.1:7444, nopbai dùng chung backend này.
+# Caddy gắn IP thật của máy SV vào X-Forwarded-For; container tin header này từ gateway Docker 172.31.250.1 (TRUST_PROXY).
+# Trỏ thẳng 127.0.0.1:7444, không vòng qua :7443, để không mất IP thật của máy khách.
+# Không bao giờ mở cổng container ra LAN khi đang bật TRUST_PROXY. Không khởi động lại Caddy khi đang có ca thi (dùng scripts\reload.ps1).
+(examlab) {
+	import upload 120MB
+	reverse_proxy 127.0.0.1:7444
+}
+
+thud.cntt.dhhl {
+	import tls_noibo
+	import examlab
+}
+
+nopbai.cntt.dhhl {
+	import tls_noibo
+	import examlab
+}
+
+# Vào thẳng bằng IP: http://192.168.1.241:7443 (7000 là địa chỉ cũ, giữ để file vao-thi.bat cũ chạy được)
+http://:7443, http://:7000 {
+	import examlab
+}

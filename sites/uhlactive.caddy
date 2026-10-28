@@ -1,0 +1,14 @@
+# uhlactive: máy 192.168.1.254, backend HTTP thường cổng 6443.
+(uhlactive) {
+	import upload 25MB
+	reverse_proxy 192.168.1.254:6443
+}
+
+uhlactive.haloxlab.com {
+	import uhlactive
+}
+
+uhlactive.cntt.dhhl {
+	import tls_noibo
+	import uhlactive
+}

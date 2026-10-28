@@ -1,0 +1,13 @@
+# Giám sát (E:\01-SonVD\00-dev\monitoring): Prometheus/Grafana/Uptime Kuma chạy Docker, chỉ mở 127.0.0.1.
+
+# Grafana: thống kê Caddy
+grafana.cntt.dhhl {
+	import tls_noibo
+	reverse_proxy 127.0.0.1:13030
+}
+
+# Uptime Kuma: site sống/chết
+kuma.cntt.dhhl {
+	import tls_noibo
+	reverse_proxy 127.0.0.1:13031
+}

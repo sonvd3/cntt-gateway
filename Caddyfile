@@ -1,0 +1,88 @@
+# cntt-gateway: reverse proxy DUY NHẤT dùng chung cho mọi service của Khoa CNTT, Trường ĐH Hạ Long (máy chủ 192.168.1.241).
+# Chạy TRỰC TIẾP trên Windows (không trong Docker) để thấy IP thật của máy khách; Docker Desktop che IP.
+#
+# File này chỉ chứa phần dùng chung. Mỗi service là MỘT file trong sites/ (xem README, mục "Thêm một service").
+# Biến môi trường (đường dẫn máy chủ) nằm trong gateway.env, mẫu: gateway.env.example
+#   Chạy thử : caddy run --config Caddyfile --adapter caddyfile --envfile gateway.env
+#   Sửa xong : scripts\reload.ps1   (kiểm tra cú pháp rồi nạp lại, KHÔNG ngắt kết nối đang mở)
+{
+	# Admin API chỉ nghe localhost: để `caddy reload` đổi cấu hình mà không ngắt kết nối (không phải dừng service giữa ca thi)
+	admin 127.0.0.1:2019
+
+	# Khi dừng service chỉ chờ kết nối đang mở tối đa 10s (mặc định chờ vô hạn: sc.exe stop bị treo)
+	grace_period 10s
+
+	# Số liệu cho Prometheus/Grafana, tách theo tên miền
+	metrics {
+		per_host
+	}
+
+	# Đặt tên server để biểu đồ dễ đọc (truy cập bằng IP không có tên miền chỉ phân biệt được theo server)
+	servers :443 {
+		name https
+	}
+	servers :80 {
+		name http
+	}
+	servers :7443 {
+		name ip-7443
+	}
+	servers :7000 {
+		name ip-7000
+	}
+	servers 127.0.0.1:2020 {
+		name metrics
+	}
+
+	# Chứng chỉ Let's Encrypt, khóa Caddy, log: một chỗ cố định để service (LocalSystem) và chạy tay dùng chung
+	storage file_system {
+		root {$GATEWAY_DATA}
+	}
+	log {
+		output file {$GATEWAY_DATA}/caddy.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+
+	# CA nội bộ của Caddy dùng lại Root CA "CNTT DHHL LAN Root CA" (máy khách đã cài ca.crt này):
+	# Caddy tự tạo intermediate ký bằng root này rồi cấp chứng chỉ RIÊNG cho từng tên *.cntt.dhhl, tự gia hạn.
+	pki {
+		ca local {
+			name "CNTT DHHL LAN CA"
+			root {
+				format pem_file
+				cert {$GATEWAY_CA_CERT}
+				key {$GATEWAY_CA_KEY}
+			}
+		}
+	}
+
+	# Không tự cài root vào kho tin cậy của máy chủ
+	skip_install_trust
+}
+
+# Snippet dùng chung (tls_noibo, https_tu_ky, ...) rồi tới từng service. Thứ tự: snippets trước, sites sau.
+import snippets/*.caddy
+import sites/*.caddy
+
+# ---------- Số liệu cho Prometheus ----------
+# Chỉ nghe trên 127.0.0.1; Prometheus trong Docker gọi qua host.docker.internal:2020 (Docker Desktop chuyển về localhost của máy)
+http://:2020 {
+	bind 127.0.0.1
+	metrics
+}
+
+# ---------- Cổng 80 ----------
+# Các tên miền trong sites/ Caddy tự chuyển http -> https và tự trả lời ACME HTTP-01.
+# Còn lại (vd http://192.168.1.241/ca.crt): cho tải CA nội bộ, phần khác chuyển sang https.
+http:// {
+	handle /ca.crt {
+		root * {$GATEWAY_CA_DIR}
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		redir https://{host}{uri} permanent
+	}
+}
