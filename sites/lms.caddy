@@ -1,9 +1,9 @@
-# lms / Moodle: máy 192.168.1.242, backend HTTPS tự ký cổng 9443.
+# lms / Moodle: máy 192.168.1.251 (trước là .242, IP .242 bị trùng với thiết bị Dahua), backend HTTPS tự ký cổng 9443.
 # Moodle bật $CFG->reverseproxy = true: Moodle từ chối request có Host trùng wwwroot ("Proxy nghịch đảo được kích hoạt...").
-# Backend HTTPS nên Caddy mặc định gửi Host = địa chỉ backend (192.168.1.242:9443), đúng cái Moodle cần;
+# Backend HTTPS nên Caddy mặc định gửi Host = địa chỉ backend (192.168.1.251:9443), đúng cái Moodle cần;
 # tên người dùng gõ nằm trong X-Forwarded-Host (Caddy tự gửi), config.php chọn wwwroot theo nó. Xem README, mục Moodle.
 (lms) {
-	reverse_proxy https://192.168.1.242:9443 {
+	reverse_proxy https://192.168.1.251:9443 {
 		import https_tu_ky
 	}
 }
