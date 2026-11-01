@@ -1,0 +1,8 @@
+# Cổng chung (ituhl.com): một trang liên kết tới mọi service của Khoa CNTT. Trang tĩnh nằm trong portal/ của repo.
+# Thêm service mới: sửa portal/index.html (thêm một thẻ <a class="card">).
+ituhl.com, www.ituhl.com {
+	import tls_noibo
+	root * {$GATEWAY_PORTAL}
+	header Cache-Control "no-cache"
+	file_server
+}

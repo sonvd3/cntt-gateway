@@ -1,7 +1,7 @@
 # Mẫu cho một service mới: sao chép thành sites\<ten-service>.caddy (đuôi .caddy mới được nạp), sửa, rồi chạy scripts\reload.ps1.
 
-# --- Tên nội bộ (*.cntt.dhhl): chứng chỉ từ CA nội bộ ---
-wiki.cntt.dhhl {
+# --- Tên nội bộ (*.ituhl.com): chứng chỉ từ CA nội bộ ---
+wiki.ituhl.com {
 	import tls_noibo
 	reverse_proxy 192.168.1.50:8080
 }

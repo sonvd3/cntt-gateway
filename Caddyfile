@@ -46,7 +46,7 @@
 	}
 
 	# CA nội bộ của Caddy dùng lại Root CA "CNTT DHHL LAN Root CA" (máy khách đã cài ca.crt này):
-	# Caddy tự tạo intermediate ký bằng root này rồi cấp chứng chỉ RIÊNG cho từng tên *.cntt.dhhl, tự gia hạn.
+	# Caddy tự tạo intermediate ký bằng root này rồi cấp chứng chỉ RIÊNG cho từng tên *.ituhl.com, tự gia hạn.
 	pki {
 		ca local {
 			name "CNTT DHHL LAN CA"

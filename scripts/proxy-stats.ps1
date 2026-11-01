@@ -28,7 +28,7 @@ do {
     }
     $prev = @{ Id = $p.Id; Cpu = $p.TotalProcessorTime; Time = Get-Date }
 
-    $t = (curl.exe -s -k --ssl-no-revoke -m 10 --resolve nopbai.cntt.dhhl:443:127.0.0.1 -o NUL -w '%{time_total}' https://nopbai.cntt.dhhl/) -as [double]
+    $t = (curl.exe -s -k --ssl-no-revoke -m 10 --resolve nopbai.ituhl.com:443:127.0.0.1 -o NUL -w '%{time_total}' https://nopbai.ituhl.com/) -as [double]
     $errs = @(Get-Content $caddyLog -Tail 2000 -ErrorAction SilentlyContinue | Select-String '"level":"error"').Count
 
     '{0:HH:mm:ss}  CPU {1,6}  RAM {2,4} MB  ket noi: khach {3,5} (IP khac nhau {4,4}), backend {5,4}, TIME_WAIT {6,5}  phan hoi {7:N3}s  loi(2000 dong log cuoi) {8}' -f `

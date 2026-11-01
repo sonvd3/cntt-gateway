@@ -12,7 +12,7 @@ lms.haloxlab.com {
 	import lms
 }
 
-lms.cntt.dhhl {
+lms.ituhl.com {
 	import tls_noibo
 	import lms
 }

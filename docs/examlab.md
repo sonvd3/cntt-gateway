@@ -25,9 +25,9 @@ Trình duyệt ──HTTPS :443 / HTTP :7443, :7000──► Caddy (Windows) ─
 
 - Trỏ thẳng `127.0.0.1:7444`, không cho Caddy này gọi qua một Caddy khác, nếu không IP thật bị mất.
 - Khối `http://:7443` phải khai báo giao thức `http://`, nếu không Caddy sẽ cố bật HTTPS trên cổng này.
-- Tên `*.cntt.dhhl` cần DNS nội bộ (hoặc file `hosts`) trỏ về IP máy chạy Caddy, và máy khách phải cài `ca.crt` vào Trusted Root (`certutil -addstore Root ca.crt`, tải ở `http://<IP>/ca.crt`), nếu không trình duyệt cảnh báo.
-- `http://<IP>:7443` và `:7000` (địa chỉ cũ của `vao-thi.bat`) chuyển hướng 301 sang `https://nopbai.cntt.dhhl`, giữ đường dẫn. Cổng 7000 chỉ còn để máy dùng `vao-thi.bat` cũ tới được trang mới. Khi không còn máy nào dùng, bỏ `:7000` khỏi `sites/examlab.caddy`.
-- Phần kiểm tra bên dưới dùng `https://nopbai.cntt.dhhl` thay cho `http://<IP>:7443`.
+- Tên `*.ituhl.com` cần DNS nội bộ (hoặc file `hosts`) trỏ về IP máy chạy Caddy, và máy khách phải cài `ca.crt` vào Trusted Root (`certutil -addstore Root ca.crt`, tải ở `http://<IP>/ca.crt`), nếu không trình duyệt cảnh báo.
+- `http://<IP>:7443` và `:7000` (địa chỉ cũ của `vao-thi.bat`) chuyển hướng 301 sang `https://nopbai.ituhl.com`, giữ đường dẫn. Cổng 7000 chỉ còn để máy dùng `vao-thi.bat` cũ tới được trang mới. Khi không còn máy nào dùng, bỏ `:7000` khỏi `sites/examlab.caddy`.
+- Phần kiểm tra bên dưới dùng `https://nopbai.ituhl.com` thay cho `http://<IP>:7443`.
 - Firewall: nếu bật Windows Firewall, mở cổng (PowerShell Admin):
   `New-NetFirewallRule -DisplayName "Caddy" -Direction Inbound -Protocol TCP -LocalPort 80,443,7443,7000 -Action Allow`
 - Curl kiểm tra trên Windows với tên miền nội bộ phải thêm `--ssl-no-revoke` (CA nội bộ không có danh sách thu hồi; trình duyệt không bị ảnh hưởng).

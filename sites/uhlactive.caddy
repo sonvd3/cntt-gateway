@@ -8,7 +8,7 @@ uhlactive.haloxlab.com {
 	import uhlactive
 }
 
-uhlactive.cntt.dhhl {
+uhlactive.ituhl.com {
 	import tls_noibo
 	import uhlactive
 }

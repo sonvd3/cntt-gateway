@@ -7,12 +7,12 @@
 	reverse_proxy 127.0.0.1:7444
 }
 
-thud.cntt.dhhl {
+thud.ituhl.com {
 	import tls_noibo
 	import examlab
 }
 
-nopbai.cntt.dhhl {
+nopbai.ituhl.com {
 	import tls_noibo
 	import examlab
 }
@@ -20,5 +20,5 @@ nopbai.cntt.dhhl {
 # Vào bằng IP (http://192.168.1.241:7443, và :7000 là địa chỉ cũ của vao-thi.bat) chuyển hẳn sang HTTPS nopbai, giữ đường dẫn.
 # Đổi địa chỉ làm mất phiên của sinh viên (cookie gắn theo địa chỉ): chỉ đổi giữa các ca thi.
 http://:7443, http://:7000 {
-	redir https://nopbai.cntt.dhhl{uri} permanent
+	redir https://nopbai.ituhl.com{uri} permanent
 }

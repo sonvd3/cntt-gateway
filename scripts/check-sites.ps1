@@ -29,7 +29,7 @@ function Show($label, $code, $note) {
 }
 
 foreach ($h in $hosts) {
-    if ($h -like '*.cntt.dhhl') {
+    if ($h -like '*ituhl.com' -or $h -like '*.cntt.dhhl') {
         # chung chi do CA noi bo ky -> xac thuc bang ca.crt
         $code = curl.exe -s -m 10 --ssl-no-revoke --cacert $cfg['GATEWAY_CA_CERT'] --resolve "${h}:443:$ServerIp" -o NUL -w '%{http_code}' "https://$h/"
         Show "https://$h" $code '(CA noi bo)'

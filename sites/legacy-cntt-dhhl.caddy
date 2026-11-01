@@ -1,0 +1,36 @@
+# Tên cũ *.cntt.dhhl: chuyển hẳn sang ituhl.com, giữ đường dẫn. Bỏ file này khi không còn ai dùng link cũ.
+# (Cần DNS nội bộ còn trỏ các tên cũ về máy này, nếu không thì không tới được đây.)
+cntt.dhhl, thud.cntt.dhhl {
+	import tls_noibo
+	redir https://ituhl.com{uri} permanent
+}
+
+nopbai.cntt.dhhl {
+	import tls_noibo
+	redir https://nopbai.ituhl.com{uri} permanent
+}
+
+labman.cntt.dhhl {
+	import tls_noibo
+	redir https://labman.ituhl.com{uri} permanent
+}
+
+uhlactive.cntt.dhhl {
+	import tls_noibo
+	redir https://uhlactive.ituhl.com{uri} permanent
+}
+
+lms.cntt.dhhl {
+	import tls_noibo
+	redir https://lms.ituhl.com{uri} permanent
+}
+
+grafana.cntt.dhhl {
+	import tls_noibo
+	redir https://grafana.ituhl.com{uri} permanent
+}
+
+kuma.cntt.dhhl {
+	import tls_noibo
+	redir https://kuma.ituhl.com{uri} permanent
+}

@@ -9,7 +9,7 @@ labman.haloxlab.com {
 	import labman
 }
 
-labman.cntt.dhhl {
+labman.ituhl.com {
 	import tls_noibo
 	import labman
 }
