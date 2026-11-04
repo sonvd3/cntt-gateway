@@ -9,11 +9,12 @@
       <stop offset="1" stop-color="#4aa3f0"/>
     </radialGradient>
   </defs>
+  <!-- nền tràn cho icon maskable; nội dung thu nhỏ vào vùng an toàn -->
   <rect width="512" height="512" fill="url(#bg)"/>
   <g transform="translate(256 256) scale(.72) translate(-256 -256)">
-    <path d="M130 410V258a126 126 0 0 1 252 0V410" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="256" cy="236" r="40" fill="url(#glow)"/>
-    <circle cx="256" cy="236" r="62" fill="none" stroke="#7cc4ff" stroke-opacity=".45" stroke-width="8"/>
-    <text x="256" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="3" fill="#fff">UHL</text>
+  <path d="M130 410V258a126 126 0 0 1 252 0V410" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="236" r="40" fill="url(#glow)"/>
+  <circle cx="256" cy="236" r="62" fill="none" stroke="#7cc4ff" stroke-opacity=".45" stroke-width="8"/>
+  <text x="256" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="3" fill="#fff">UHL</text>
   </g>
 </svg>
