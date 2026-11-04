@@ -1,8 +1,15 @@
-# Cổng chung (ituhl.com): một trang liên kết tới mọi service của Khoa CNTT. Trang tĩnh nằm trong portal/ của repo.
+# Cổng chung (ituhl.com): trang liên kết tới mọi service của Khoa CNTT, cài được như ứng dụng (PWA). Trang tĩnh nằm trong portal/ của repo.
 # Thêm service mới: sửa portal/index.html (thêm một thẻ <a class="card">).
 ituhl.com, www.ituhl.com {
 	import tls_noibo
 	root * {$GATEWAY_PORTAL}
+
+	# Luôn kiểm tra bản mới: sửa trang hoặc sw.js là có hiệu lực ngay
 	header Cache-Control "no-cache"
+
+	# manifest cần đúng kiểu nội dung để Chrome/Edge cho phép cài
+	@manifest path /manifest.webmanifest
+	header @manifest Content-Type "application/manifest+json"
+
 	file_server
 }

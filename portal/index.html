@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cổng dịch vụ Khoa CNTT</title>
+<title>Gateway IT UHL</title>
+<meta name="description" content="Cổng dịch vụ Khoa CNTT, Trường Đại học Hạ Long">
+<meta name="theme-color" content="#0b5cad">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IT UHL">
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--text:#1b2433;--muted:#5d6b82;--accent:#0b5cad;--line:#dde3ee}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#182131;--text:#e6ebf4;--muted:#9aa8bf;--accent:#6aa9f0;--line:#2a3750}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
-main{max-width:960px;margin:0 auto;padding:40px 16px}
-h1{margin:0 0 4px;font-size:1.7rem}
-.sub{color:var(--muted);margin:0 0 28px}
+main{max-width:960px;margin:0 auto;padding:32px 16px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+header img{width:64px;height:64px;border-radius:16px;flex:none}
+h1{margin:0;font-size:1.6rem;line-height:1.2}
+.sub{color:var(--muted);margin:2px 0 0}
+#install{margin-left:auto;display:none;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;color:inherit;text-decoration:none}
 .card:hover{border-color:var(--accent)}
@@ -20,33 +30,62 @@ h1{margin:0 0 4px;font-size:1.7rem}
 .card small{display:block;margin-top:10px;color:var(--muted);font-size:.8rem}
 h2{font-size:1.1rem;margin:34px 0 10px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:.94rem}
-.note a{color:var(--accent)}
+.note a,footer a{color:var(--accent)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:520px){#install{margin:0;width:100%}header{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Cổng dịch vụ Khoa CNTT</h1>
-  <p class="sub">Trường Đại học Hạ Long · chọn dịch vụ để truy cập</p>
+  <header>
+    <img src="/icon.svg" alt="Logo Gateway IT UHL">
+    <div>
+      <h1>Gateway IT UHL</h1>
+      <p class="sub">Khoa CNTT · Trường Đại học Hạ Long</p>
+    </div>
+    <button id="install" type="button">Cài ứng dụng</button>
+  </header>
 
+  <!-- Mỗi thẻ mở trong cửa sổ/tab mới; rel=noopener để trang con không điều khiển được cổng -->
   <div class="grid">
-    <a class="card" href="https://nopbai.ituhl.com"><b>Nộp bài / Thi (ExamLab)</b><span>Làm bài thi và nộp bài thực hành.</span><small>nopbai.ituhl.com</small></a>
-    <a class="card" href="https://lms.ituhl.com"><b>LMS (Moodle)</b><span>Học liệu và lớp học trực tuyến.</span><small>lms.ituhl.com</small></a>
-    <a class="card" href="https://labman.ituhl.com"><b>LabMan</b><span>Quản lý phòng máy thực hành.</span><small>labman.ituhl.com</small></a>
-    <a class="card" href="https://uhlactive.ituhl.com"><b>UHL Active</b><span>Hệ thống UHL Active.</span><small>uhlactive.ituhl.com</small></a>
+    <a class="card" href="https://nopbai.ituhl.com" target="_blank" rel="noopener"><b>Nộp bài / Thi (ExamLab)</b><span>Làm bài thi và nộp bài thực hành.</span><small>nopbai.ituhl.com</small></a>
+    <a class="card" href="https://lms.ituhl.com" target="_blank" rel="noopener"><b>LMS (Moodle)</b><span>Học liệu và lớp học trực tuyến.</span><small>lms.ituhl.com</small></a>
+    <a class="card" href="https://labman.ituhl.com" target="_blank" rel="noopener"><b>LabMan</b><span>Quản lý phòng máy thực hành.</span><small>labman.ituhl.com</small></a>
+    <a class="card" href="https://uhlactive.ituhl.com" target="_blank" rel="noopener"><b>UHL Active</b><span>Hệ thống UHL Active.</span><small>uhlactive.ituhl.com</small></a>
   </div>
 
   <h2>Quản trị</h2>
   <div class="grid">
-    <a class="card" href="https://grafana.ituhl.com"><b>Grafana</b><span>Thống kê tải và truy cập gateway.</span><small>grafana.ituhl.com</small></a>
-    <a class="card" href="https://kuma.ituhl.com"><b>Uptime Kuma</b><span>Theo dõi dịch vụ còn sống hay không.</span><small>kuma.ituhl.com</small></a>
+    <a class="card" href="https://grafana.ituhl.com" target="_blank" rel="noopener"><b>Grafana</b><span>Thống kê tải và truy cập gateway.</span><small>grafana.ituhl.com</small></a>
+    <a class="card" href="https://kuma.ituhl.com" target="_blank" rel="noopener"><b>Uptime Kuma</b><span>Theo dõi dịch vụ còn sống hay không.</span><small>kuma.ituhl.com</small></a>
   </div>
 
   <h2>Trình duyệt báo "không an toàn"?</h2>
   <div class="note">
     Máy cần cài chứng chỉ nội bộ một lần: tải <a href="http://192.168.1.241/ca.crt">ca.crt</a>,
-    mở bằng quyền Administrator rồi chạy <code>certutil -addstore Root ca.crt</code>
+    mở bằng quyền Administrator rồi chạy <code>certutil -addstore -f Root ca.crt</code>
     (hoặc nhấp đúp file, chọn <i>Install Certificate → Local Machine → Trusted Root Certification Authorities</i>).
   </div>
+
+  <footer>
+    Liên hệ: <a href="mailto:vuduyson@daihochalong.edu.vn">vuduyson@daihochalong.edu.vn</a>
+    · Gateway IT UHL, Khoa CNTT, Trường Đại học Hạ Long
+  </footer>
 </main>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+
+// Nút "Cài ứng dụng": chỉ hiện khi trình duyệt cho phép cài (Chrome/Edge). iOS: Chia sẻ → Thêm vào Màn hình chính.
+var deferred = null, btn = document.getElementById('install');
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault(); deferred = e; btn.style.display = 'block';
+});
+btn.addEventListener('click', function () {
+  if (!deferred) return;
+  deferred.prompt();
+  deferred.userChoice.then(function () { deferred = null; btn.style.display = 'none'; });
+});
+window.addEventListener('appinstalled', function () { btn.style.display = 'none'; });
+</script>
 </body>
 </html>
