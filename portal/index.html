@@ -51,6 +51,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     <a class="card" href="https://nopbai.ituhl.com" target="_blank" rel="noopener"><b>Nộp bài / Thi (ExamLab)</b><span>Làm bài thi và nộp bài thực hành.</span><small>nopbai.ituhl.com</small></a>
     <a class="card" href="https://lms.ituhl.com" target="_blank" rel="noopener"><b>LMS (Moodle)</b><span>Học liệu và lớp học trực tuyến.</span><small>lms.ituhl.com</small></a>
     <a class="card" href="https://labman.ituhl.com" target="_blank" rel="noopener"><b>LabMan</b><span>Quản lý phòng máy thực hành.</span><small>labman.ituhl.com</small></a>
+    <a class="card" href="https://labman.ituhl.com/checkin" target="_blank" rel="noopener"><b>Điểm danh (LabMan)</b><span>Điểm danh sinh viên khi vào phòng máy.</span><small>labman.ituhl.com/checkin</small></a>
     <a class="card" href="https://uhlactive.ituhl.com" target="_blank" rel="noopener"><b>UHL Active</b><span>Hệ thống UHL Active.</span><small>uhlactive.ituhl.com</small></a>
   </div>
 
@@ -62,9 +63,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   <h2>Trình duyệt báo "không an toàn"?</h2>
   <div class="note">
-    Máy cần cài chứng chỉ nội bộ một lần: tải <a href="http://192.168.1.241/ca.crt">ca.crt</a>,
-    mở bằng quyền Administrator rồi chạy <code>certutil -addstore -f Root ca.crt</code>
-    (hoặc nhấp đúp file, chọn <i>Install Certificate → Local Machine → Trusted Root Certification Authorities</i>).
+    Máy cần cài chứng chỉ nội bộ một lần: <a href="/ca.crt" download>tải ca.crt</a> rồi làm theo <a href="/ca.html">hướng dẫn cài cho Windows, macOS, iPhone, Android, Firefox</a>.
+    Nhanh nhất trên Windows (Run as Administrator): <code>certutil -addstore -f Root ca.crt</code>.
   </div>
 
   <footer>

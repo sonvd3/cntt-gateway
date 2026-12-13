@@ -19,3 +19,14 @@
 		max_size {args[0]}
 	}
 }
+
+# Cho tải Root CA nội bộ tại /ca.crt (chỉ đúng file này; thư mục CA còn chứa ca.key nên KHÔNG file_server cả thư mục).
+# Dùng ở site cổng chung, cả bản http:// (máy chưa tin CA thì https báo lỗi, không tải được) lẫn https://.
+(tai_ca) {
+	handle /ca.crt {
+		root * {$GATEWAY_CA_DIR}
+		header Content-Type application/x-x509-ca-cert
+		header Content-Disposition `attachment; filename="CNTT-DHHL-LAN-Root-CA.crt"`
+		file_server
+	}
+}

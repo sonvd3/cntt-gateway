@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài chứng chỉ · UniGate</title>
+<meta name="theme-color" content="#0b5cad">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1b2433;--muted:#5d6b82;--accent:#0b5cad;--line:#dde3ee;--code:#eef2f8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#182131;--text:#e6ebf4;--muted:#9aa8bf;--accent:#6aa9f0;--line:#2a3750;--code:#101826}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 16px 48px}
+a{color:var(--accent)}
+h1{margin:6px 0 6px;font-size:1.5rem}
+h2{font-size:1.1rem;margin:0 0 8px}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.dl{display:inline-block;margin:14px 0 4px;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:11px 20px;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+ol{margin:6px 0 0;padding-left:22px}
+li{margin:4px 0}
+code{background:var(--code);border-radius:5px;padding:1px 6px;font:.9em ui-monospace,Consolas,monospace;word-break:break-all}
+pre{background:var(--code);border-radius:8px;padding:10px 12px;overflow:auto;margin:8px 0}
+pre code{background:none;padding:0}
+</style>
+</head>
+<body>
+<main>
+  <a href="/">← UniGate</a>
+  <h1>Cài chứng chỉ nội bộ (Root CA)</h1>
+  <p class="muted">Các trang <code>*.ituhl.com</code> dùng chứng chỉ do CA của Khoa CNTT cấp. Máy chưa cài CA này sẽ báo
+  "Kết nối không an toàn" / <code>NET::ERR_CERT_AUTHORITY_INVALID</code>. Chỉ cần cài <b>một lần</b> cho mỗi máy.</p>
+
+  <a class="dl" href="/ca.crt" download="CNTT-DHHL-LAN-Root-CA.crt">Tải chứng chỉ (ca.crt)</a>
+  <p class="muted">Không tải được từ trang này (trình duyệt chặn)? Dùng địa chỉ HTTP:
+  <a href="http://ituhl.com/ca.crt">http://ituhl.com/ca.crt</a> hoặc <a href="http://192.168.1.241/ca.crt">http://192.168.1.241/ca.crt</a>.</p>
+
+  <section>
+    <h2>Windows</h2>
+    <p>Cách nhanh: mở PowerShell bằng <b>Run as Administrator</b>, chạy trong thư mục chứa file vừa tải:</p>
+<pre><code>certutil -addstore -f Root ca.crt</code></pre>
+    <p>Hoặc làm bằng tay:</p>
+    <ol>
+      <li>Nhấp đúp <code>ca.crt</code> → <i>Install Certificate…</i></li>
+      <li>Chọn <i>Local Machine</i> (cần quyền Administrator) → Next</li>
+      <li>Chọn <i>Place all certificates in the following store</i> → <i>Browse</i> → <b>Trusted Root Certification Authorities</b></li>
+      <li>Next → Finish → Yes. Đóng hẳn rồi mở lại trình duyệt.</li>
+    </ol>
+    <p class="muted">Máy không có quyền Administrator: chọn <i>Current User</i> ở bước 2 (vẫn dùng được với Chrome/Edge).</p>
+  </section>
+
+  <section>
+    <h2>macOS</h2>
+    <ol>
+      <li>Nhấp đúp <code>ca.crt</code> → mở <i>Keychain Access</i>, chọn khóa <i>System</i> (hoặc <i>login</i>).</li>
+      <li>Nhấp đúp chứng chỉ "CNTT DHHL LAN Root CA" → mở mục <i>Trust</i> → <i>When using this certificate</i> = <b>Always Trust</b>.</li>
+      <li>Nhập mật khẩu máy để lưu.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>iPhone / iPad</h2>
+    <ol>
+      <li>Mở bằng <b>Safari</b> địa chỉ <code>http://ituhl.com/ca.crt</code> → <i>Allow</i> tải cấu hình.</li>
+      <li><i>Cài đặt</i> → <i>Đã tải về hồ sơ</i> (Profile Downloaded) → <i>Cài đặt</i>.</li>
+      <li><b>Bước hay bị quên:</b> <i>Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ</i> (Certificate Trust Settings) → bật công tắc cho "CNTT DHHL LAN Root CA".</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Android</h2>
+    <ol>
+      <li>Tải <code>ca.crt</code> về máy.</li>
+      <li><i>Cài đặt → Bảo mật → Mã hóa &amp; thông tin xác thực → Cài đặt chứng chỉ → Chứng chỉ CA</i> (tên mục khác nhau tùy hãng; có thể gõ "CA certificate" vào ô tìm kiếm Cài đặt).</li>
+      <li>Chọn <i>Cài đặt vẫn tiếp tục</i> → chọn file <code>ca.crt</code>.</li>
+    </ol>
+    <p class="muted">Android 11 trở lên không cho cài bằng cách mở file trực tiếp từ trình duyệt, phải vào Cài đặt như trên.
+    Chrome trên Android dùng kho tin cậy của hệ thống nên cài xong là dùng được.</p>
+  </section>
+
+  <section>
+    <h2>Firefox</h2>
+    <p>Firefox có kho tin cậy riêng, khác Windows. Hai cách:</p>
+    <ol>
+      <li><i>Cài đặt → Quyền riêng tư &amp; Bảo mật → Chứng chỉ → Xem chứng chỉ → Tổ chức phát hành → Nhập…</i> → chọn <code>ca.crt</code> → tích <i>Tin cậy CA này để nhận diện trang web</i>.</li>
+      <li>Hoặc vào <code>about:config</code>, đặt <code>security.enterprise_roots.enabled</code> = <code>true</code> để Firefox dùng chứng chỉ đã cài trong Windows.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Linux</h2>
+<pre><code>sudo cp ca.crt /usr/local/share/ca-certificates/cntt-dhhl-root-ca.crt
+sudo update-ca-certificates</code></pre>
+    <p class="muted">Chrome/Chromium trên Linux dùng kho NSS riêng: thêm bằng <i>Cài đặt → Quyền riêng tư và bảo mật → Bảo mật → Quản lý chứng chỉ → Authorities → Import</i>.</p>
+  </section>
+
+  <section>
+    <h2>Vẫn báo lỗi sau khi cài?</h2>
+    <ul>
+      <li><b>Đóng hẳn trình duyệt</b> (kể cả tiến trình chạy nền) rồi mở lại.</li>
+      <li>Kiểm tra đã cài vào <b>Trusted Root Certification Authorities</b>, không phải "Personal" hay "Intermediate". Windows: <code>certmgr.msc</code> / <code>certlm.msc</code> → tìm "CNTT DHHL LAN Root CA".</li>
+      <li>Chỉ cài <code>ca.crt</code> (CA gốc). <b>Không</b> cần và không được cài file <code>.key</code>.</li>
+      <li>Báo lỗi <code>ERR_CERT_DATE_INVALID</code>: đồng hồ máy bị sai ngày giờ.</li>
+      <li>Truy cập bằng địa chỉ IP (vd <code>https://192.168.1.241</code>) vẫn báo lỗi: chứng chỉ chỉ cấp cho tên miền <code>*.ituhl.com</code>, hãy dùng tên miền.</li>
+      <li>Trang <code>*.haloxlab.com</code> dùng chứng chỉ Let's Encrypt, không cần cài gì; báo lỗi ở các trang này là vấn đề khác.</li>
+      <li>Dùng <code>curl</code> trên Windows: thêm <code>--ssl-no-revoke</code>, hoặc <code>--cacert ca.crt</code>.</li>
+    </ul>
+    <p>Vẫn không được: <a href="mailto:vuduyson@daihochalong.edu.vn">vuduyson@daihochalong.edu.vn</a></p>
+  </section>
+</main>
+</body>
+</html>

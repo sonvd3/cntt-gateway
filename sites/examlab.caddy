@@ -17,6 +17,11 @@ nopbai.ituhl.com {
 	import examlab
 }
 
+# Tên công khai: KHÔNG import tls_noibo nên Caddy tự xin Let's Encrypt (cần DNS nopbai.haloxlab.com trỏ đúng IP và cổng 80/443 từ ngoài vào được).
+nopbai.haloxlab.com {
+	import examlab
+}
+
 # Vào bằng IP (http://192.168.1.241:7443, và :7000 là địa chỉ cũ của vao-thi.bat) chuyển hẳn sang HTTPS nopbai, giữ đường dẫn.
 # Đổi địa chỉ làm mất phiên của sinh viên (cookie gắn theo địa chỉ): chỉ đổi giữa các ca thi.
 http://:7443, http://:7000 {
